@@ -16,11 +16,11 @@ The SDK documentation is available at [idvplatform.docs.idverse.com/docs/getting
 ></idv-sdk-web>
 ```
 
-For the React `flow-example` app, create a `.env.local` file at the root of the project with the following content (add real variables in place of the placeholders): 
+For the React `flow-example` app, copy `.env.local.example` to `.env.local` at the root of the project and fill in your Sessions API URL and session token. See the [flow example README](./sdk-integration-examples/web-sdk/react/flow-example/README.md) for how to get a session token.
 
 ```bash
-VITE_SDK_SESSION_URL=https://........
-VITE_SDK_SESSION_TOKEN=idv_..........
+VITE_SDK_SESSION_URL=https://<tenant_handle>.sessions.<region>.idverse.co/v1
+VITE_SDK_SESSION_TOKEN=<transaction_public_token>
 ```
 
 You do not need to alter the values within the `idv-sdk-web` component for the `flow-example` app.

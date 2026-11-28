@@ -1,13 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no"
     />
-    <title>IDVerse - Document and Liveness 5 Flow Example</title>
+    <title>Verify your identity</title>
+
+    <!--
+      Browsers too old to run the SDK at all can't show its "Browser not supported"
+      screen, so this script shows it for them. Only browsers without JavaScript
+      module support run `nomodule` scripts; all others ignore it.
+      `vite-ignore` tells Vite to leave this tag as it is.
+    -->
+    <script nomodule vite-ignore src="/idv-sdk-web/assets/idv-unsupported.js"></script>
   </head>
   <body>
     <div id="root"></div>
