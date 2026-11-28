@@ -1,18 +1,236 @@
-body {
-  margin: 0;
-  font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+/* Brand colours and font. Replace these with your own. */
+:root {
+  --brand-red: #d91b22; /* LexisNexis red */
+  --brand-red-dark: #b3161c;
+  --brand-red-tint: #fcebec;
+  --success: #00857a; /* IDVerse teal, darkened for contrast on white */
+  --success-tint: #e3f3f1;
+  --ink: #231f20;
+  --slate: #5d5a5b;
+  --rule: #e5e3e4;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
-button {
-  font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-  'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-  sans-serif;
+/*
+  Theme the SDK's built-in screens to match the app. Set any CSS variable from
+  the "UI Customizations" docs page on the idv-sdk-web element. Anything you
+  don't set keeps the SDK's default.
+*/
+idv-sdk-web {
+  --idv-primary-color: var(--brand-red); /* Buttons and headings */
+  --idv-accent-color: var(--brand-red); /* Loading ring and progress bar */
+  --idv-body-text-color: var(--ink);
+  --idv-font-family: var(--font);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Page layout: one column, with the main action at the bottom. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.page-header {
+  padding: 1.5rem 0 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+}
+
+.page-content {
+  flex: 1;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.page-action {
+  position: sticky;
+  bottom: 0;
+  padding: 1rem 0 calc(1.5rem + env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+/* Text */
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: var(--slate);
+  font-size: 1.0625rem;
+}
+
+.tip {
+  margin: 2rem 0 0;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+/* Start screen: the two steps, joined by a line to show the order. */
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 3rem;
+  bottom: 0.25rem;
+  left: 1.375rem;
+  width: 2px;
+  background: var(--rule);
+}
+
+.step-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--brand-red-tint);
+  color: var(--brand-red);
+}
+
+.step-title {
+  display: block;
+  padding-top: 0.125rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.step-text {
+  display: block;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+/* Details screen: label and value on each row. */
+
+.details {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.details dt {
+  color: var(--slate);
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Done and error screens */
+
+.status {
+  padding-top: 2rem;
+}
+
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+}
+
+.status-icon-success {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.status-icon-error {
+  background: var(--brand-red-tint);
+  color: var(--brand-red);
+}
+
+/* Button */
+
+.button {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.25rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--brand-red);
+  color: #fff;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--brand-red-dark);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  background: var(--rule);
+  color: var(--slate);
+  cursor: default;
 }

@@ -1,30 +1,18 @@
-import ReactDOM from "react-dom/client";
+import { defineCustomElements } from "@idverse/idv-sdk-web/loader";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
-import { JSX as LocalJSX } from "@idverse/idv-sdk-web";
-import { defineCustomElements } from "@idverse/idv-sdk-web/loader";
-import { HTMLAttributes } from "react";
+// Register the SDK's web components, including <idv-sdk-web>, with the browser.
+// Each component's code is only downloaded when it's first used.
+//
+// `resourcesUrl` is where the app serves the SDK's static assets (see the
+// viteStaticCopy step in vite.config.ts). Keep the trailing slash.
+defineCustomElements(window, { resourcesUrl: "/idv-sdk-web/" });
 
-type StencilToReact<T> = {
-  [P in keyof T]?: T[P] &
-    Omit<HTMLAttributes<Element>, "className"> & {
-      class?: string;
-    };
-};
-
-declare global {
-  export namespace JSX {
-    interface IntrinsicElements extends StencilToReact<LocalJSX.IntrinsicElements> {}
-  }
-}
-
-ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
-
-// Initiate IDVerseSDK UI components.
-defineCustomElements(window, {
-  // It can be any path where you are hosting the assets (which were provided along with the sdk build)
-  // Copy the whole folder called assets from idverse-sdk-browser/ui/dist/idverse-sdk-browser-ui/assets
-  // i.e now images are expected to be found in /sdk-idverse/assets/images
-  resourcesUrl: "/idv-sdk-web/",
-});
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
